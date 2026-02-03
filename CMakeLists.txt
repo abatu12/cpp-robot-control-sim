@@ -7,4 +7,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(robot_sim
     src/main.cpp
+    src/EventBus.cpp
+)
+
+
+target_include_directories(robot_sim PRIVATE
+    ${CMAKE_SOURCE_DIR}/include
 )
