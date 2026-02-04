@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(robot_sim
     src/main.cpp
     src/EventBus.cpp
+    src/Robot.cpp
 )
 
 

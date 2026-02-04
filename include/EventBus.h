@@ -1,3 +1,4 @@
+#pragma once
 #include <vector>
 #include <functional>
 
@@ -19,5 +20,5 @@ class EventBus{
         void publish(const Event& event) const;
 
     private:
-        std::vector<Callback> subscribers;
+        std::vector<Callback> subscribers_;
 };

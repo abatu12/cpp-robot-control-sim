@@ -1,27 +1,21 @@
 #include <iostream>
 #include "EventBus.h"
+#include "Robot.h"
 
-
-int main(){
+int main() {
     EventBus bus;
 
-    bus.subscribe([](const Event& ev){
-                if(ev.type == EventType::Begin){
-                    std::cout << "BEGIN EVENT\n";
-                }
-            });
+    Robot robot(bus);
 
-    bus.subscribe([](const Event& ev){
-                if(ev.type == EventType::Stop){
-                    std::cout << "STOP EVENT\n";
-                }
-            });
+    
+    bus.publish({EventType::Begin});
+    bus.publish({EventType::SoundSignal, 2});  // npr. 2 beep-a / jačina 2
+    bus.publish({EventType::LowBattery});
+    bus.publish({EventType::Stop});
 
-    Event startWork{EventType::Begin};
-    Event stop{EventType::Stop};
-
-    bus.publish(startWork);
-    bus.publish(stop);
+    //pokaži final state
+    std::cout << "Final state = " << static_cast<int>(robot.state()) << "\n";
 
     return 0;
 }
+
